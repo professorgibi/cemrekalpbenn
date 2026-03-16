@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#ff2d55">
+<title>Cemre | Sonsuza Dek</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap');
+
+:root {
+  --love-red: #ff2d55;
+  --love-pink: #ff6b9d;
+  --love-purple: #c44569;
+  --midnight: #0f0f1a;
+  --soft-white: rgba(255,255,255,0.9);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--midnight);
+  font-family: 'Montserrat', sans-serif;
+  touch-action: none;
+}
+
+/* ANIMATED BACKGROUND - VIDEO YOKSA BU ÇALIŞIR */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(-45deg, #0f0f1a, #1a0f1a, #0f1a1f, #1a0f15);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* FLOATING ORBS */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: float 20s infinite ease-in-out;
+  z-index: 1;
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,45,85,0.6) 0%, transparent 70%);
+  top: -100px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(196,69,105,0.5) 0%, transparent 70%);
+  bottom: -50px;
+  right: -50px;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(255,107,157,0.4) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -10s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+/* VIDEO BACKGROUND - VARSA BU ÇALIŞIR */
+.video-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: none; /* Varsa JS ile gösterir */
+}
+
+#bgVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4) blur(0px) saturate(1.2);
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 30% 50%, rgba(255,45,85,0.2) 0%, transparent 50%),
+    radial-gradient(circle at 70% 50%, rgba(196,69,105,0.2) 0%, transparent 50%),
+    linear-gradient(to bottom, transparent 0%, rgba(15,15,26,0.6) 100%);
+}
+
+/* PARTICLES */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* MAIN STAGE */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* LOVE LETTER SEQUENCE */
+.love-letter {
+  text-align: center;
+  max-width: 600px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.5s ease;
+}
+
+.love-letter.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pretitle {
+  font-size: 12px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 30px;
+  opacity: 0;
+  animation: fadeIn 2s ease 1s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* NAME - CINEMATIC */
+.name-container {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(60px, 15vw, 140px);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, #fff 0%, var(--love-pink) 50%, var(--love-red) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 40px rgba(255,45,85,0.4));
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.name.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.name::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--love-pink), transparent);
+  transition: width 2s ease 1s;
+}
+
+.name.visible::after {
+  width: 100%;
+}
+
+/* MESSAGE CAROUSEL */
+.message-carousel {
+  height: 80px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 50px;
+}
+
+.message-item {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 4vw, 24px);
+  font-style: italic;
+  color: var(--soft-white);
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+  padding: 0 20px;
+}
+
+.message-item.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HEART - THE CENTER */
+.heart-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 100;
+}
+
+.heart-container.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.heart-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(255,45,85,0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse-glow 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.heart {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  z-index: 2;
+  transition: transform 0.3s;
+  filter: drop-shadow(0 0 20px rgba(255,45,85,0.6));
+  pointer-events: none;
+}
+
+.heart.beating {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.25); }
+  60% { transform: scale(1); }
+}
+
+.heart-container:active {
+  transform: scale(0.95);
+}
+
+/* TAP HINT */
+.tap-hint {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.4);
+  white-space: nowrap;
+  opacity: 0;
+  animation: fadeIn 1s ease 4s forwards;
+  pointer-events: none;
+}
+
+/* FLOATING HEARTS */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.float-heart {
+  position: absolute;
+  color: rgba(255,107,157,0.4);
+  animation: float-up 15s linear infinite;
+  font-size: 20px;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% {
+    transform: translateY(-100vh) scale(1) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* LOVE QUOTE - SOL ÜST */
+.love-quote {
+  position: fixed;
+  top: 40px;
+  left: 40px;
+  z-index: 50;
+  max-width: 250px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 1s ease;
+}
+
+.love-quote.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quote-mark {
+  font-size: 40px;
+  color: var(--love-pink);
+  opacity: 0.5;
+  line-height: 1;
+  margin-bottom: -10px;
+}
+
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.8;
+  padding-left: 10px;
+  border-left: 2px solid rgba(255,45,85,0.3);
+}
+
+/* MUSIC CONTROL */
+.music-control {
+  position: fixed;
+  top: 40px;
+  right: 40px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+.music-control.visible {
+  opacity: 1;
+}
+
+.music-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.music-btn:hover {
+  background: rgba(255,45,85,0.2);
+  border-color: var(--love-pink);
+  transform: scale(1.1);
+}
+
+.music-btn.playing {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.song-info {
+  text-align: right;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.5s;
+}
+
+.song-info.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.song-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft-white);
+}
+
+.song-artist {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+}
+
+/* PROGRESS BAR */
+.progress-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  z-index: 50;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.progress-container.visible {
+  opacity: 1;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--love-red), var(--love-pink));
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px var(--love-red);
+}
+
+/* MODAL - LOVE MESSAGE */
+.love-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15,15,26,0.98);
+  backdrop-filter: blur(30px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s ease;
+  padding: 40px 20px;
+}
+
+.love-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.love-content {
+  text-align: center;
+  max-width: 500px;
+  transform: scale(0.8) translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.love-modal.active .love-content {
+  transform: scale(1) translateY(0);
+}
+
+.love-icon {
+  font-size: 60px;
+  margin-bottom: 30px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.love-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #fff, var(--love-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.love-text {
+  font-size: 16px;
+  line-height: 2;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 30px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+.love-close {
+  padding: 15px 40px;
+  background: linear-gradient(135deg, var(--love-red), var(--love-purple));
+  border: none;
+  border-radius: 30px;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 10px 30px rgba(255,45,85,0.4);
+}
+
+.love-close:active {
+  transform: scale(0.95);
+}
+
+/* START SCREEN */
+.start-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--midnight);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.5s ease, visibility 1.5s;
+}
+
+.start-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.start-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  letter-spacing: 0.5em;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 40px;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.start-btn {
+  padding: 20px 60px;
+  background: linear-gradient(135deg, var(--love-red), var(--love-purple));
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  cursor: pointer;
+  box-shadow: 0 10px 40px rgba(255,45,85,0.4);
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.start-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.start-btn:active {
+  transform: scale(0.95);
+}
+
+/* CREDITS */
+.credits {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.3);
+  z-index: 50;
+}
+
+.credits span {
+  color: var(--love-pink);
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .love-quote {
+    top: 20px;
+    left: 20px;
+    max-width: 200px;
+  }
+  
+  .quote-text {
+    font-size: 12px;
+  }
+  
+  .music-control {
+    top: 20px;
+    right: 20px;
+  }
+  
+  .song-info {
+    display: none;
+  }
+  
+  .credits {
+    bottom: 20px;
+    right: 20px;
+    font-size: 9px;
+  }
+  
+  .love-title {
+    font-size: 24px;
+  }
+  
+  .love-text {
+    font-size: 14px;
+  }
+  
+  .orb-1, .orb-2, .orb-3 {
+    transform: scale(0.6);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div class="start-screen" id="startScreen">
+  <div class="start-text">BİR HİKAYE</div>
+  <button class="start-btn" onclick="startLove()">BAŞLAT</button>
+</div>
+
+<!-- ANIMATED BACKGROUND (Video yoksa bu çalışır) -->
+<div class="animated-bg" id="animatedBg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- VIDEO BACKGROUND (Varsa göster) -->
+<div class="video-bg" id="videoBg">
+  <video id="bgVideo" loop muted playsinline>
+    <source src="edit.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- FLOATING HEARTS -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- LOVE QUOTE - SOL ÜST -->
+<div class="love-quote" id="loveQuote">
+  <div class="quote-mark">"</div>
+  <div class="quote-text" id="quoteText">Seni sevmek, nefes almak gibi...<br>Kendiliğinden, sürekli, yaşamsal.</div>
+</div>
+
+<!-- MUSIC CONTROL -->
+<div class="music-control" id="musicControl">
+  <div class="song-info" id="songInfo">
+    <div class="song-title">Romantic Piano</div>
+    <div class="song-artist">Background Music</div>
+  </div>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶</button>
+</div>
+
+<!-- MAIN STAGE -->
+<div class="stage">
+  <div class="love-letter" id="loveLetter">
+    <div class="pretitle">Sonsuza Dek</div>
+    
+    <div class="name-container">
+      <div class="name" id="name">Cemre</div>
+    </div>
+    
+    <div class="message-carousel" id="messageCarousel">
+      <div class="message-item active">"Seninle geçen her an, zamandan çalınmış bir hediye"</div>
+      <div class="message-item">"Gözlerin gördüğüm en güzel manzara"</div>
+      <div class="message-item">"Kalbim senin ismini atıyor"</div>
+      <div class="message-item">"Bir ömür yetmez sana bakmaya"</div>
+      <div class="message-item">"Seni sevmek nefes almak gibi"</div>
+      <div class="message-item">"Dünya durduğunda bile seninle yürürdüm"</div>
+    </div>
+    
+    <div class="heart-container" id="heartContainer">
+      <div class="heart-glow"></div>
+      <div class="heart" id="heart">❤</div>
+      <div class="tap-hint">Dokun</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-container" id="progressContainer">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- LOVE MODAL -->
+<div class="love-modal" id="loveModal">
+  <div class="love-content">
+    <div class="love-icon">💌</div>
+    <div class="love-title">Sana</div>
+    <div class="love-text" id="loveText">
+      Bu sayfa sadece senin için hazırlandı.<br>
+      Her kelime, her anım, her kalp atışım...<br>
+      Hepsi seninle.<br><br>
+      İyi ki varsın. İyi ki geldin hayatıma.<br>
+      Sonsuza dek seninle olmak en büyük dileğim.
+    </div>
+    <button class="love-close" onclick="closeHeart()">KAPAT</button>
+  </div>
+</div>
+
+<!-- CREDITS -->
+<div class="credits">made with <span>❤</span> by estedev</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop crossorigin="anonymous"></audio>
+
+<script>
+// STATE
+let state = {
+  clicks: 0,
+  isPlaying: false,
+  currentMessage: 0,
+  modalOpen: false,
+  currentQuote: 0,
+  hasVideo: false
+};
+
+// QUOTES LIST
+const quotes = [
+  "Seni sevmek, nefes almak gibi...<br>Kendiliğinden, sürekli, yaşamsal.",
+  "Seninle her şey mümkün,<br>her şey güzel, her şey anlamlı.",
+  "Kalbimde sadece sen varsın,<br>başka hiçbir şey değil.",
+  "Sen benim en güzel tesadüfümsün,<br>en değerli hazinemsin.",
+  "Zaman seninle duruyor,<br>dünya seninle dönüyor.",
+  "Seni bulmak,<br>kaybolmuşken evime dönmek gibi."
+];
+
+// ELEMENTS
+const els = {
+  startScreen: document.getElementById('startScreen'),
+  animatedBg: document.getElementById('animatedBg'),
+  videoBg: document.getElementById('videoBg'),
+  bgVideo: document.getElementById('bgVideo'),
+  bgMusic: document.getElementById('bgMusic'),
+  name: document.getElementById('name'),
+  loveLetter: document.getElementById('loveLetter'),
+  heartContainer: document.getElementById('heartContainer'),
+  heart: document.getElementById('heart'),
+  loveQuote: document.getElementById('loveQuote'),
+  quoteText: document.getElementById('quoteText'),
+  musicControl: document.getElementById('musicControl'),
+  musicBtn: document.getElementById('musicBtn'),
+  songInfo: document.getElementById('songInfo'),
+  progressContainer: document.getElementById('progressContainer'),
+  progressBar: document.getElementById('progressBar'),
+  loveModal: document.getElementById('loveModal'),
+  messageCarousel: document.getElementById('messageCarousel')
+};
+
+// CHECK VIDEO EXISTS
+function checkVideo() {
+  fetch('edit.mp4', { method: 'HEAD' })
+    .then(response => {
+      if (response.ok) {
+        state.hasVideo = true;
+        els.animatedBg.style.display = 'none';
+        els.videoBg.style.display = 'block';
+      }
+    })
+    .catch(() => {
+      // Video yok, animated bg kullan
+      state.hasVideo = false;
+    });
+}
+
+// AUDIO SETUP
+function initAudio() {
+  els.bgMusic.src = 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-100-bpm-121529.mp3';
+  els.bgMusic.addEventListener('timeupdate', updateProgress);
+  els.bgMusic.addEventListener('error', () => {
+    console.log('Audio load failed');
+  });
+}
+
+function updateProgress() {
+  if (els.bgMusic.duration) {
+    const progress = (els.bgMusic.currentTime / els.bgMusic.duration) * 100;
+    els.progressBar.style.width = progress + '%';
+  }
+}
+
+// PARTICLE SYSTEM
+class ParticleSystem {
+  constructor() {
+    this.canvas = document.getElementById('particles');
+    this.ctx = this.canvas.getContext('2d');
+    this.particles = [];
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+    this.init();
+  }
+  
+  resize() {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  }
+  
+  init() {
+    for (let i = 0; i < 50; i++) {
+      this.particles.push({
+        x: Math.random() * this.canvas.width,
+        y: Math.random() * this.canvas.height,
+        size: Math.random() * 2 + 1,
+        speedY: Math.random() * 0.5 + 0.2,
+        opacity: Math.random() * 0.5 + 0.2
+      });
+    }
+    this.animate();
+  }
+  
+  animate() {
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    
+    this.particles.forEach(p => {
+      p.y -= p.speedY;
+      if (p.y < 0) {
+        p.y = this.canvas.height;
+        p.x = Math.random() * this.canvas.width;
+      }
+      
+      this.ctx.beginPath();
+      this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      this.ctx.fillStyle = `rgba(255,107,157,${p.opacity})`;
+      this.ctx.fill();
+    });
+    
+    requestAnimationFrame(() => this.animate());
+  }
+  
+  explode(x, y) {
+    for (let i = 0; i < 30; i++) {
+      const angle = (Math.PI * 2 * i) / 30;
+      
+      const particle = document.createElement('div');
+      particle.style.cssText = `
+        position: fixed;
+        left: ${x}px;
+        top: ${y}px;
+        width: 8px;
+        height: 8px;
+        background: #ff6b9d;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+      `;
+      document.body.appendChild(particle);
+      
+      const destX = x + Math.cos(angle) * 100;
+      const destY = y + Math.sin(angle) * 100;
+      
+      particle.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
+        { transform: `translate(${destX - x}px, ${destY - y}px) scale(0)`, opacity: 0 }
+      ], {
+        duration: 1000,
+        easing: 'cubic-bezier(0,0,0.2,1)'
+      }).onfinish = () => particle.remove();
+    }
+  }
+}
+
+const particles = new ParticleSystem();
+
+// INIT FLOATING HEARTS
+function initFloatingHearts() {
+  const container = document.getElementById('floatingHearts');
+  for (let i = 0; i < 15; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'float-heart';
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (10 + Math.random() * 10) + 's';
+    heart.style.animationDelay = Math.random() * -10 + 's';
+    container.appendChild(heart);
+  }
+}
+
+// ROTATE QUOTES
+function rotateQuotes() {
+  setInterval(() => {
+    state.currentQuote = (state.currentQuote + 1) % quotes.length;
+    els.quoteText.style.opacity = '0';
+    setTimeout(() => {
+      els.quoteText.innerHTML = quotes[state.currentQuote];
+      els.quoteText.style.opacity = '1';
+    }, 500);
+  }, 8000);
+}
+
+// HEART CLICK
+function setupHeartClick() {
+  const heartContainer = document.getElementById('heartContainer');
+  
+  heartContainer.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    handleHeartClick(e);
+  });
+  
+  heartContainer.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    this.style.transform = 'scale(0.95)';
+  }, {passive: false});
+  
+  heartContainer.addEventListener('touchend', function(e) {
+    e.preventDefault();
+    this.style.transform = '';
+    handleHeartClick(e);
+  }, {passive: false});
+}
+
+function handleHeartClick(e) {
+  if (state.modalOpen) return;
+  
+  let clientX, clientY;
+  if (e.changedTouches && e.changedTouches[0]) {
+    clientX = e.changedTouches[0].clientX;
+    clientY = e.changedTouches[0].clientY;
+  } else {
+    clientX = e.clientX;
+    clientY = e.clientY;
+  }
+  
+  particles.explode(clientX, clientY);
+  
+  if (navigator.vibrate) navigator.vibrate(50);
+  
+  openModal();
+}
+
+function openModal() {
+  state.modalOpen = true;
+  state.clicks++;
+  
+  const texts = [
+    `Bu sayfa sadece senin için hazırlandı.<br>
+     Her kelime, her anım, her kalp atışım...<br>
+     Hepsi seninle.<br><br>
+     İyi ki varsın. İyi ki geldin hayatıma.<br>
+     Sonsuza dek seninle olmak en büyük dileğim.`,
+    
+    `Seninle konuşmak saatlerce sürebilir,<br>
+     Ama yine de yetmez.<br>
+     Seninle sessiz kalmak da güzel,<br>
+     Çünkü sessizliğin bile anlamı var.<br><br>
+     Sen benim en güzel şarkımsın.`,
+    
+    `Dünyada milyarlarca insan var,<br>
+     Ama ben seni buldum.<br>
+     Bu bir tesadüf değil, bu bir mucize.<br><br>
+     Sen benim mucizemsin.`,
+     
+    `Gözlerinle bakınca dünya duruyor.<br>
+     Seninle her şey daha güzel.<br>
+     Seninle her yer cennet.<br><br>
+     Sonsuza dek seninim.`
+  ];
+  
+  document.getElementById('loveText').innerHTML = 
+    texts[Math.floor(Math.random() * texts.length)];
+  
+  els.loveModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeHeart() {
+  state.modalOpen = false;
+  els.loveModal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// START EXPERIENCE
+async function startLove() {
+  els.startScreen.classList.add('hidden');
+  
+  if (state.hasVideo) {
+    try {
+      await els.bgVideo.play();
+    } catch(e) {
+      console.log('Video autoplay blocked');
+    }
+  }
+  
+  try {
+    await els.bgMusic.play();
+    state.isPlaying = true;
+    els.musicBtn.textContent = '⏸';
+    els.musicBtn.classList.add('playing');
+  } catch(e) {
+    console.log('Audio autoplay blocked');
+  }
+  
+  setTimeout(() => {
+    if (state.hasVideo) els.bgVideo.classList.add('active');
+    els.loveLetter.classList.add('visible');
+  }, 100);
+  
+  setTimeout(() => {
+    els.name.classList.add('visible');
+  }, 800);
+  
+  setTimeout(() => {
+    els.heartContainer.classList.add('visible');
+    els.heart.classList.add('beating');
+    setupHeartClick();
+  }, 2000);
+  
+  setTimeout(() => {
+    els.loveQuote.classList.add('visible');
+    els.musicControl.classList.add('visible');
+    els.progressContainer.classList.add('visible');
+    setTimeout(() => els.songInfo.classList.add('visible'), 500);
+    rotateQuotes();
+  }, 3000);
+  
+  startCarousel();
+}
+
+// CAROUSEL
+function startCarousel() {
+  const items = els.messageCarousel.querySelectorAll('.message-item');
+  
+  setInterval(() => {
+    items[state.currentMessage].classList.remove('active');
+    state.currentMessage = (state.currentMessage + 1) % items.length;
+    items[state.currentMessage].classList.add('active');
+  }, 5000);
+}
+
+// TOGGLE MUSIC
+async function toggleMusic() {
+  if (els.bgMusic.paused) {
+    try {
+      await els.bgMusic.play();
+      state.isPlaying = true;
+      els.musicBtn.textContent = '⏸';
+      els.musicBtn.classList.add('playing');
+    } catch(e) {
+      console.log('Play failed');
+    }
+  } else {
+    els.bgMusic.pause();
+    state.isPlaying = false;
+    els.musicBtn.textContent = '▶';
+    els.musicBtn.classList.remove('playing');
+  }
+}
+
+// INIT
+initFloatingHearts();
+initAudio();
+checkVideo();
+
+// Close modal on backdrop click
+els.loveModal.addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeHeart();
+  }
+});
+
+// Keyboard support
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && state.modalOpen) {
+    closeHeart();
+  }
+});
+
+// Visibility
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state.isPlaying) {
+    if (state.hasVideo) els.bgVideo.pause();
+    els.bgMusic.pause();
+    state.isPlaying = false;
+    els.musicBtn.textContent = '▶';
+    els.musicBtn.classList.remove('playing');
+  }
+});
+</script>
+
+</body>
+</html>
